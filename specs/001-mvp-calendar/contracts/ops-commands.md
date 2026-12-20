@@ -5,7 +5,7 @@
 
 | コマンド | 内容 | 使うAPI |
 | --- | --- | --- |
-| `invite <email>` | 利用者を招待する。メールのドメインが許可と完全に一致しなければ拒否する | Cognito AdminCreateUser |
+| `invite <email>` | 利用者を招待する。メールのドメインが許可と完全に一致しなければ拒否する(手元の確認。サーバー側の確認はresearch.md R-07の確認項目) | Cognito AdminCreateUser |
 | `disable <email>` | 利用者を無効にし、サインインしているセッションを失効させる | AdminDisableUser、AdminUserGlobalSignOut |
 | `rollback <versionId>` | `snapshot.json` を前の版に戻す。予定と収集の状態が同じ時点に戻る | S3のCopyObject(版を指定) |
 | `list-versions` | 戻せる版の一覧(90日以内)を出す | S3 ListObjectVersions |

@@ -59,6 +59,9 @@
 
 条件つき合格の解消は、実装の最初のスパイクで確かめる(research.mdの「実装時の確認」)。
 
+AgentCoreのコンテナでNode.js 26が使えない場合は、技術スタックの制約(Lambdaだけ例外)に反する。
+その場合は、先にConstitutionを変えてから、Node.js 24を使う(R-02)。
+
 ## Project Structure
 
 ### Documentation (this feature)

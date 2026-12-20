@@ -7,12 +7,13 @@
 | 項目 | 内容 |
 | --- | --- |
 | 認証 | Auth BlockのJWT。ない、または無効なら `401` を返し、本文に予定を含めない |
-| 問い合わせ | `cursor`(省略可。次のページの位置) |
+| 問い合わせ | `cursor`(省略可。次のページの位置。読んでいる `snapshot.json` のS3の `versionId` を含む) |
 | 成功 | `200`。`{ "events": Event[], "nextCursor": string または null, "generatedAt": string }` |
 | 1ページの大きさ | 約1000件か4MBの、先に届いたほう |
 | 並び | 日付の昇順。月の精度は月初日 |
 
 - `Event` の形は [data-model.md](../data-model.md) の Event と同じ。ただし `dateChanges` は含める。
+- 2ページ目以降も、`cursor` の `versionId` の版を読む。ページの途中で収集が書いても、件数の重なりと抜けが起きない。
 - 絞り込みと検索は、画面が受け取った予定に対してブラウザの中で行う。APIに条件は渡さない。
 - 画面は、名前と根拠の文を、常に文字として出す(FR-004)。APIは、HTMLを含む値をそのまま返してよい。
 
