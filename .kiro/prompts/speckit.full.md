@@ -27,12 +27,26 @@ description: Spec Kitの全工程を、品質ゲートを1つも飛ばさずに�
 | 順番 | 工程 | 実行するプロンプト | 終わったら |
 | --- | --- | --- | --- |
 | 1 | 仕様を書く | `speckit.specify` | 承認 |
+| 1.5 | 仕様をレビューする | スキル `evidence-code-review`、`security-review`、`aws-well-architected-review-lite` | 指摘を反映して承認 |
 | 2 | 曖昧な所を質問して仕様に反映する | `speckit.clarify` | 承認 |
 | 3 | 実装の計画を立てる | `speckit.plan` | 承認 |
 | 4 | 要件の品質チェックリストを作る | `speckit.checklist` | 未完了の項目が残ったら工程1〜3に戻る。残らなければ承認 |
 | 5 | タスクに分ける | `speckit.tasks` | 承認 |
 | 6 | 成果物の食い違いを調べる | `speckit.analyze` | CRITICALとHIGHが0件になるまで直す。0件になったら承認 |
 | 7 | 実装する | `speckit.implement` | 品質ゲートを通してから報告 |
+
+### 工程1.5の決まり
+
+- 3つのスキルを、すべて実行する(MUST)。どれも飛ばさない。
+  - `evidence-code-review`: 仕様の食い違い、抜け、テストできない要件を見る
+  - `security-review`: 認証、権限、秘密情報、取り込む外部の情報の扱いを見る
+  - `aws-well-architected-review-lite`: 費用、運用、信頼性、セキュリティの観点で見る
+- レビューは、この会話の文脈を持たないサブエージェントで行う。対象は、`spec.md` と
+  `.specify/memory/constitution.md` である。3つは同時に動かしてよい。
+- レビューはファイルを変えない。指摘の反映は、メインのエージェントが `spec.md` に行う。
+- 指摘ごとに、反映したか、反映しなかったかと、その理由を `checklists/requirements.md` の
+  Notesに書く。事実の確認が要る指摘は、ユーザーに聞いてから決める。
+- 反映したら、`speckit.specify` の品質チェック(`checklists/requirements.md`)をもう一度通す。
 
 ### 工程2の決まり
 
@@ -62,6 +76,7 @@ description: Spec Kitの全工程を、品質ゲートを1つも飛ばさずに�
 | 工程 | 状態 |
 | --- | --- |
 | 1 specify | 済み・実行中・未着手 |
+| 1.5 レビュー | 済み・実行中・未着手 |
 | 2 clarify | 済み・実行中・未着手 |
 | 3 plan | 済み・実行中・未着手 |
 | 4 checklist | 済み・実行中・未着手 |
