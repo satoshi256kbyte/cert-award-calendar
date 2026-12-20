@@ -68,4 +68,14 @@ evidence-code-review(E)、security-review(S)、aws-well-architected-review-lite(
 | AWS BudgetsとCost Anomaly Detection(W表2) | 見送り。利用者の方針でBudgetsは使わない |
 | パイプラインの自己更新が「未決」と「決定」で食い違う(W補足) | 仕様の外。`docs/01-product-and-stack-draft.md` を別に直す |
 
+### 2回目の見直し(2026-12-20)
+
+| 点 | 対応 |
+| --- | --- |
+| A 日付の精度 | 反映。月の精度と未確定の印を持つ。時刻は持たない(FR-003、FR-004、FR-006、FR-012、FR-014、Edge Cases) |
+| B 異常の基準 | 反映。`expect_events` と `stale_days` を情報源ごとに持つ(FR-010、FR-016、FR-019、US5) |
+| C 運用する人 | 反映。少人数、管理画面なし、コマンドで招待と無効化(FR-002、前提) |
+| D 年度の同一判定 | 反映。名前に年度を含め、年度が違えば別の予定(Edge Cases、予定) |
+| 受け入れシナリオの抜け(FR-002のMFAとロック、FR-021、FR-022) | 未対応。次の工程(checklist)で見る |
+
 - Items marked incomplete require spec updates before `/speckit.clarify` or `/speckit.plan`
